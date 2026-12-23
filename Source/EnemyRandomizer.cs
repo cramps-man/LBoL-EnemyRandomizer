@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using LBoL.Base.Extensions;
+using LBoL.Core;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
@@ -50,11 +51,11 @@ namespace EnemyRandomizer
             BepinexPlugin.log.LogInfo("Previous encounter: " + string.Join(", ", previousEncounter.ConvertAll(t => t.Name)));
             BepinexPlugin.log.LogInfo("Previous formations: ");
             allSeenEncounters.ForEach(se => BepinexPlugin.log.LogInfo(" - " + string.Join(", ", se.ConvertAll(t => t.Name))));
-            var potentialEnemies = new List<List<(Type type, int weight)>>();
+            var potentialEnemies = new List<List<(Type type, int weight, EnemyBuffHandler.BuffInfo? buffInfo)>>();
             int numRolls = 0;
             do
             {
-                var candidates = new List<(Type type, int weight)>();
+                var candidates = new List<(Type type, int weight, EnemyBuffHandler.BuffInfo? buffInfo)>();
                 var firstEnemyWeightBonus = new Dictionary<Type, int>();
                 int firstEnemyMinWeight = __instance.GameRun.StationRng.NextInt(0, maxActWeight);
                 int minEnemies = __instance.GameRun.StationRng.NextInt(1, 3);
@@ -67,12 +68,15 @@ namespace EnemyRandomizer
                     if (cand.Key == null)
                         continue;
                     int candWeight = cand.Value.GetWeight(__instance.Stage.Level);
-                    candidates.Add((cand.Key, candWeight));
-                    BepinexPlugin.log.LogInfo("Chosen cand: " + cand.Key.Name + " - " + candWeight + " - sum: " + GetTotalWeight(candidates, firstEnemyWeightBonus));
+                    //check config for buff mode
+                    var randomEnemyBuff = EnemyBuffHandler.buffList.Sample(__instance.GameRun.StationRng);
+                    candWeight += randomEnemyBuff.flatWeight + (int)(randomEnemyBuff.percentWeight * candWeight);
+                    candidates.Add((cand.Key, candWeight, randomEnemyBuff.buff));
+                    BepinexPlugin.log.LogInfo($"Chosen cand: {cand.Key.Name} - {candWeight} - sum: {GetTotalWeight(candidates, firstEnemyWeightBonus)}{(true ? " - buff: " + Library.CreateStatusEffect(randomEnemyBuff.buff.SeType).Name : "")}");
                     int percent = 10;
                     if (__instance.GameRun.StationRng.NextInt(1, 100) <= percent)
                     {
-                        candidates.Add((cand.Key, candWeight));
+                        candidates.Add((cand.Key, candWeight, randomEnemyBuff.buff));
                         BepinexPlugin.log.LogInfo($"Hit {percent}% chance, adding duplicate: " + cand.Key.Name + " - " + candWeight + " - sum: " + GetTotalWeight(candidates, firstEnemyWeightBonus));
                     }
                     if (!firstEnemyWeightBonus.ContainsKey(cand.Key) && cand.Value.FirstInstanceExtraWeight > 0)
@@ -129,9 +133,9 @@ namespace EnemyRandomizer
                 new EnemyGroupEntry.EntrySource(typeof(Nitori), 2),
             };*/
             var chosenEnemies = new List<EnemyGroupEntry.EntrySource>();
-            List<int> possibleIndexes = new List<int>() { 3,4,5,6,7 };
+            List<int> possibleIndexes = new List<int>() { 3,4,5,6,7 }; //rootIndex on enemy
             previousEncounter.Clear();
-            foreach (var (enemyType, value) in potentialEnemies.Sample(__instance.GameRun.StationRng))
+            foreach (var (enemyType, weight, buffInfo) in potentialEnemies.Sample(__instance.GameRun.StationRng))
             {
                 previousEncounter.Add(enemyType);
                 int chosenIndex = possibleIndexes.SampleOrDefault(__instance.GameRun.StationRng);
@@ -139,6 +143,8 @@ namespace EnemyRandomizer
                     break;
                 possibleIndexes.Remove(chosenIndex);
                 chosenEnemies.Add(new EnemyGroupEntry.EntrySource(enemyType, chosenIndex));
+                if (buffInfo.HasValue)
+                    EnemyBuffHandler.randomEnemyBuffs.Add((chosenIndex, buffInfo.Value));
             };
             allSeenEncounters.Add(chosenEnemies.Select(es => es.Type).ToList());
 
@@ -165,7 +171,7 @@ namespace EnemyRandomizer
             }
             return multiplier;
         }
-        internal static int GetTotalWeight(List<(Type type, int weight)> candidates, Dictionary<Type, int> extraWeights)
+        internal static int GetTotalWeight(List<(Type type, int weight, EnemyBuffHandler.BuffInfo? buffInfo)> candidates, Dictionary<Type, int> extraWeights)
         {
             return candidates.Sum(c => c.weight) + extraWeights.Sum(w => w.Value);
         }
@@ -298,7 +304,7 @@ namespace EnemyRandomizer
             typeof(Nitori),
         };
 
-        private static bool IsValidEncounter(List<(Type type, int weight)> candidates)
+        private static bool IsValidEncounter(List<(Type type, int weight, EnemyBuffHandler.BuffInfo? buffInfo)> candidates)
         {
             if (previousEncounter.Any(pe => candidates.Select(c => c.type).Contains(pe)))
             {
