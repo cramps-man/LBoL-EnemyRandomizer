@@ -63,20 +63,21 @@ namespace EnemyRandomizer
                 BepinexPlugin.log.LogInfo("First enemy min weight: " + firstEnemyMinWeight + " - min enemies: " + minEnemies + " - max enemies: " + maxEnemies + " - num roll: " + numRolls);
                 do
                 {
-                    var cand = enemyWeights.Where(w => w.Value.GetWeight(__instance.Stage.Level) >= firstEnemyMinWeight && w.Value.GetWeight(__instance.Stage.Level) <= maxActWeight).SampleOrDefault(__instance.GameRun.StationRng);
+                    var randomEnemyBuff = EnemyBuffHandler.buffList.Sample(__instance.GameRun.StationRng);
+                    bool grantEnemyBuff = BepinexPlugin.enemyBuffModeEnabled.Value ? __instance.GameRun.StationRng.NextInt(1, 100) <= BepinexPlugin.enemyBuffChance.Value : false;
+                    var cand = enemyWeights.Where(w => (grantEnemyBuff ? GetEnemyBuffWeight(w.Value.GetWeight(__instance.Stage.Level), randomEnemyBuff.flatWeight, randomEnemyBuff.percentWeight) : w.Value.GetWeight(__instance.Stage.Level)) >= firstEnemyMinWeight 
+                                                && (grantEnemyBuff ? GetEnemyBuffWeight(w.Value.GetWeight(__instance.Stage.Level), randomEnemyBuff.flatWeight, randomEnemyBuff.percentWeight) : w.Value.GetWeight(__instance.Stage.Level)) <= maxActWeight)
+                                            .SampleOrDefault(__instance.GameRun.StationRng);
                     firstEnemyMinWeight = 0;
                     if (cand.Key == null)
                         continue;
-                    int candWeight = cand.Value.GetWeight(__instance.Stage.Level);
-                    //check config for buff mode
-                    var randomEnemyBuff = EnemyBuffHandler.buffList.Sample(__instance.GameRun.StationRng);
-                    candWeight += randomEnemyBuff.flatWeight + (int)(randomEnemyBuff.percentWeight * candWeight);
-                    candidates.Add((cand.Key, candWeight, randomEnemyBuff.buff));
-                    BepinexPlugin.log.LogInfo($"Chosen cand: {cand.Key.Name} - {candWeight} - sum: {GetTotalWeight(candidates, firstEnemyWeightBonus)}{(true ? " - buff: " + Library.CreateStatusEffect(randomEnemyBuff.buff.SeType).Name : "")}");
+                    int candWeight = grantEnemyBuff ? GetEnemyBuffWeight(cand.Value.GetWeight(__instance.Stage.Level), randomEnemyBuff.flatWeight, randomEnemyBuff.percentWeight) : cand.Value.GetWeight(__instance.Stage.Level);
+                    candidates.Add((cand.Key, candWeight, grantEnemyBuff ? randomEnemyBuff.buff : (EnemyBuffHandler.BuffInfo?)null));
+                    BepinexPlugin.log.LogInfo($"Chosen cand: {cand.Key.Name} - {candWeight} - sum: {GetTotalWeight(candidates, firstEnemyWeightBonus)}{(grantEnemyBuff ? " - buff: " + Library.CreateStatusEffect(randomEnemyBuff.buff.SeType).Name : "")}");
                     int percent = 10;
                     if (__instance.GameRun.StationRng.NextInt(1, 100) <= percent)
                     {
-                        candidates.Add((cand.Key, candWeight, randomEnemyBuff.buff));
+                        candidates.Add((cand.Key, candWeight, grantEnemyBuff ? randomEnemyBuff.buff : (EnemyBuffHandler.BuffInfo?)null));
                         BepinexPlugin.log.LogInfo($"Hit {percent}% chance, adding duplicate: " + cand.Key.Name + " - " + candWeight + " - sum: " + GetTotalWeight(candidates, firstEnemyWeightBonus));
                     }
                     if (!firstEnemyWeightBonus.ContainsKey(cand.Key) && cand.Value.FirstInstanceExtraWeight > 0)
@@ -174,6 +175,10 @@ namespace EnemyRandomizer
         internal static int GetTotalWeight(List<(Type type, int weight, EnemyBuffHandler.BuffInfo? buffInfo)> candidates, Dictionary<Type, int> extraWeights)
         {
             return candidates.Sum(c => c.weight) + extraWeights.Sum(w => w.Value);
+        }
+        internal static int GetEnemyBuffWeight(int baseWeight, int flatWeight, float percentageWeight)
+        {
+            return baseWeight + flatWeight + (int)(baseWeight * percentageWeight);
         }
 
         internal static Dictionary<string, int> actWeights = new Dictionary<string, int>()
