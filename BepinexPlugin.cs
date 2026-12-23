@@ -49,6 +49,8 @@ namespace EnemyRandomizer
 
             EntityManager.RegisterSelf();
 
+            EnemyBuffHandler.RegisterHandlers();
+
             previousEncounterSaveData.RegisterSelf(PInfo.GUID);
 
             harmony.PatchAll();

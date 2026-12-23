@@ -1,37 +1,39 @@
-﻿using HarmonyLib;
+﻿using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.StatusEffects.Basic;
+using LBoLEntitySideloader.CustomHandlers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace EnemyRandomizer
 {
-    [HarmonyPatch]
     internal class EnemyBuffHandler
     {
         internal static List<(int enemyRootIndex, BuffInfo buffInfo)> randomEnemyBuffs = new List<(int, BuffInfo)> ();
 
-        [HarmonyPatch(typeof(BattleController), nameof(BattleController.StartBattle))]
-        private static void Postfix(BattleController __instance)
+        public static void RegisterHandlers()
         {
-            if (!__instance.GameRun.HasJadeBox<EnemyRandomizerJadebox>())//also check random buff mode enabled, or not? itll be set elsewhere anyway
+            CHandlerManager.RegisterBattleEventHandler(b => b.Player.TurnStarted, (args) =>
             {
-                BepinexPlugin.log.LogInfo("Random Buff mode not enabled");
-                return;
-            }
+                if (!args.Unit.Battle.GameRun.HasJadeBox<EnemyRandomizerJadebox>())//also check random buff mode enabled, or not? itll be set elsewhere anyway
+                {
+                    BepinexPlugin.log.LogInfo("Miracle Mode not enabled");
+                    return;
+                }
 
-            foreach (var buffToApply in randomEnemyBuffs)
-            {
-                EnemyUnit target = __instance.EnemyGroup.Alives.Where(e => e.RootIndex == buffToApply.enemyRootIndex).FirstOrDefault();
-                if (target == null)
-                    continue;
-                __instance.React(new Reactor(new ApplyStatusEffectAction(buffToApply.buffInfo.SeType, target, buffToApply.buffInfo.Level, buffToApply.buffInfo.Duration, buffToApply.buffInfo.Count)), null, ActionCause.BattleStart);
-            }
-            randomEnemyBuffs.Clear();
+                foreach (var buffToApply in randomEnemyBuffs)
+                {
+                    EnemyUnit target = args.Unit.Battle.EnemyGroup.Alives.Where(e => e.RootIndex == buffToApply.enemyRootIndex).FirstOrDefault();
+                    if (target == null)
+                        continue;
+                    args.Unit.Battle.React(new Reactor(new ApplyStatusEffectAction(buffToApply.buffInfo.SeType, target, buffToApply.buffInfo.Level, buffToApply.buffInfo.Duration, buffToApply.buffInfo.Count)), null, ActionCause.BattleStart);
+                }
+                randomEnemyBuffs.Clear();
+            }, priority: GameEventPriority.Lowest);
         }
 
         internal struct BuffInfo
@@ -57,7 +59,7 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(Firepower), 3, null, null), 15, .1f),
             (new BuffInfo(typeof(Spirit), 3, null, null), 15, .1f),
             (new BuffInfo(typeof(NextTurnGainBlock), 10, null, null), 5, 0),
-            //maphp increase
+            //maphp increase, or just barrier gain
             //if enemy alive, spawn another unit
             //revenge, if other enemy dies, this unit gains stuff like fp or block
             //on card draw, gain tempfp or block?
