@@ -341,6 +341,11 @@ namespace EnemyRandomizer
                 BepinexPlugin.log.LogInfo("===INVALID: more than 1 Fox===");
                 return false;
             }
+
+            //BUFF CHECKS
+            //seija dmg check no smaller than 4 times max hp, or bigger than max hp
+            //revenge buffs needing atleast 2 in battle
+            //dango or peach healing on rabbits
             return true;
         }
     }

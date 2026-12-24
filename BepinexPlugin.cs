@@ -40,8 +40,8 @@ namespace EnemyRandomizer
         {
             log = Logger;
             actWeightMultiplier = Config.Bind("RandomizerOptions", "ActWeightMultiplier", 1.0, "Multiplier for act weight. Always above x1.0. For moderate difficulty increases try x1.25 or x1.5. x2.0 is probably a significant increase. Anything above that is reaching ridiculous territory. ");
-            enemyBuffModeEnabled = Config.Bind("Miracle Mode", "Enabled", false, "(true/false) Miracle mode grants enemies random buffs on combat start. The buffs modify the enemies weight by how strong the buff is. ");
-            enemyBuffChance = Config.Bind("Miracle Mode", "Buff chance", 20, "A number between 1 and 100, the percentage an enemy will gain a buff at combat start. ");
+            enemyBuffModeEnabled = Config.Bind("Miracle Mode", "Enabled", false, "(true/false) Miracle Mode grants enemies random buffs on combat start. The buffs modify the enemies weight by the strength of the buff. ");
+            enemyBuffChance = Config.Bind("Miracle Mode", "Buff chance", 35, "A number between 1 and 100, the percentage an enemy will gain a buff at combat start. ");
 
             // very important. Without this the entry point MonoBehaviour gets destroyed
             DontDestroyOnLoad(gameObject);

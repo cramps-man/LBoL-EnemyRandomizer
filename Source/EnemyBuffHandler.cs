@@ -70,8 +70,8 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(TempElectric), 5, null, null), 10, 0),
             (new BuffInfo(typeof(Electric), 2, null, null), 10, .2f), //static charge
             (new BuffInfo(typeof(Electric), 3, null, null), 10, .4f),
-            //(new BuffInfo(typeof(Grace), 5, null, null), 5, 0), //divine favor, cant use since it isnt removed for enemies lol
-            //(new BuffInfo(typeof(Grace), 10, null, null), 10, 0),
+            (new BuffInfo(typeof(TempFirepower), 4, null, null), 5, 0), //divine favor, cant use since it isnt removed for enemies lol
+            (new BuffInfo(typeof(TempFirepower), 7, null, null), 10, 0), //make this temp fp
             (new BuffInfo(typeof(Reflect), 7, null, null), 10, 0),
             (new BuffInfo(typeof(Reflect), 15, null, null), 15, 0),
             (new BuffInfo(typeof(Invincible), null, 1, null), 10, .2f), //flawless
@@ -105,14 +105,12 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(ShenlingGold), 5, null, null), -10, 0), //heal and gold
             (new BuffInfo(typeof(ShenlingGold), 10, null, null), -20, 0),
             (new BuffInfo(typeof(LouguanJianSe), 1, null, null), 20, .5f), //roukanken
-            (new BuffInfo(typeof(LoveGirlDamageReduce), 1, null, null), 20, .2f), //lovesick dmg reduction? maybe up to 1-2 points?
-            (new BuffInfo(typeof(LoveGirlDamageReduce), 2, null, null), 20, .5f), //replace this with optical camo, forgor about that
             (new BuffInfo(typeof(FastAttack), 5, null, null), 20, .2f), //fast attack
             (new BuffInfo(typeof(FastAttack), 10, null, null), 25, .4f),
             (new BuffInfo(typeof(PowerByDefense), 1, null, null), 20, .2f), //gain fp on defence
             (new BuffInfo(typeof(PowerByDefense), 2, null, null), 30, .5f),
-            (new BuffInfo(typeof(EnemyTuanzi), 2, null, null), 10, 0), //dango healing might be fine honestly
-            (new BuffInfo(typeof(EnemyTuanzi), 4, null, null), 30, 0),
+            (new BuffInfo(typeof(EnemyTuanzi), 2, null, null), 10, .1f), //dango healing might be fine honestly
+            (new BuffInfo(typeof(EnemyTuanzi), 4, null, null), 30, .2f),
             (new BuffInfo(typeof(SuwakoHex), 1, null, null), 30, .3f), //frog
             (new BuffInfo(typeof(FirepowerIsJustice), null, null, null), 10, .3f), //might makes right
             //(new BuffInfo(typeof(PrivateSquare), 2, null, null), 10, 0), //sakuya cardplay thing, might be hardcoded, needs limit
@@ -133,6 +131,7 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(EnemyMaid), 7, null, null), 30, .4f),
             (new BuffInfo(typeof(LightingModule), 1, null, null), 20, .2f), //lighting module, glam starlight to draw
             //maybe seija dmg limit, need to add limit param annoyingly
+            //add optical camo
             
             //unused catchgoblin se
 
@@ -146,6 +145,8 @@ namespace EnemyRandomizer
             //apply cant draw next turn
             //next turn apply fp down/sp down
             //next turn apply fragil/weak
+            //(new BuffInfo(typeof(LoveGirlDamageReduce), 1, null, null), 20, .2f), //lovesick dmg reduction? maybe up to 1-2 points?
+            //(new BuffInfo(typeof(LoveGirlDamageReduce), 2, null, null), 20, .5f), //replace this with a new buff that grants lovesick next turn and adds loveletter to draw
         };
     }
 }

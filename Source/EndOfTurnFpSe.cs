@@ -18,7 +18,7 @@ namespace EnemyRandomizer
     {
         public override IdContainer GetId()
         {
-            string id = this.GetType().Name;
+            string id = GetType().Name;
             return id.Remove(id.Length - 3);
         }
 
@@ -71,7 +71,7 @@ namespace EnemyRandomizer
     {
         protected override void OnAdded(Unit unit)
         {
-            ReactOwnerEvent(Battle.AllEnemyTurnEnded, this.OnAllEnemyTurnEnded);
+            ReactOwnerEvent(Battle.AllEnemyTurnEnded, OnAllEnemyTurnEnded);
         }
 
         private IEnumerable<BattleAction> OnAllEnemyTurnEnded(GameEventArgs args)
