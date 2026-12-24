@@ -240,7 +240,7 @@ namespace EnemyRandomizer
             { typeof(Kokoro), new EnemyActWeights(200, 140, 180, 0) },
             { typeof(YaTiangou), new EnemyActWeights(190, 130, 150, 0) }, //crow tengu
             { typeof(LangTiangou), new EnemyActWeights(190, 130, 150, 0) }, //wolf tengu
-            { typeof(LoveGirl), new EnemyActWeights(250, 190, 230, 0) },
+            { typeof(LoveGirl), new EnemyActWeights(300, 210, 230, 0) },
             { typeof(Terminator), new EnemyActWeights(180, 120, 150, 0) },
             { typeof(HardworkRabbit), new EnemyActWeights(240, 160, 180, 0) },
             { typeof(LazyRabbit), new EnemyActWeights(280, 180, 220, 0) },

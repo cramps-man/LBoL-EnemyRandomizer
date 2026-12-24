@@ -106,6 +106,8 @@ namespace EnemyRandomizer
                 yield break;
             if (Battle.Player.IsInTurn)
                 yield break;
+            if (args.Cause == ActionCause.BattleStart)
+                yield break;
             args.ForceCancelBecause(CancelCause.Reaction);
             yield return new ApplyStatusEffectAction<EndOfTurnFpSe>(args.Unit, args.Level);
         }
