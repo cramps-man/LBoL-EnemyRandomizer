@@ -77,11 +77,11 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(TempElectric), 5), 10, 0),
             (new BuffInfo(typeof(Electric), 2), 10, .2f), //static charge
             (new BuffInfo(typeof(Electric), 3), 20, .4f),
-            (new BuffInfo(typeof(Electric), 5), 30, .7f),
+            (new BuffInfo(typeof(Electric), 5), 30, .9f),
             (new BuffInfo(typeof(Reflect), 7), 15, 0),
             (new BuffInfo(typeof(Reflect), 15), 30, 0),
             (new BuffInfo(typeof(Invincible), duration: 1), 10, .2f), //flawless
-            (new BuffInfo(typeof(Invincible), duration: 2), 15, .3f), //is 2 turns too uninteractive? atleast for single enemy fights
+            //(new BuffInfo(typeof(Invincible), duration: 2), 15, .3f), //is 2 turns too uninteractive? atleast for single enemy fights
             (new BuffInfo(typeof(EnemyVulnerable), 1), 30, .1f),
             (new BuffInfo(typeof(EnemyVulnerable), 2), 50, .1f),
             (new BuffInfo(typeof(EnemyLockedOn), 2), 20, .1f),
@@ -92,10 +92,10 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(MaoyuBlock), 10), 5, 0),
             (new BuffInfo(typeof(Graze), 1), 10, 0),
             (new BuffInfo(typeof(Graze), 2), 15, .1f),
-            (new BuffInfo(typeof(Graze), 3), 20, .1f),
+            (new BuffInfo(typeof(Graze), 3), 25, .1f),
             (new BuffInfo(typeof(Vampire)), 20, .5f),
-            (new BuffInfo(typeof(DeathPoison), 2), 10, 0),
-            (new BuffInfo(typeof(DeathPoison), 3), 25, 0),
+            (new BuffInfo(typeof(DeathPoison), 2), 15, 0),
+            (new BuffInfo(typeof(DeathPoison), 3), 30, 0),
             (new BuffInfo(typeof(DeathVulnerable), 1), 15, 0),
             (new BuffInfo(typeof(DeathVulnerable), 2), 25, 0),
             (new BuffInfo(typeof(AbsorbPower), 1), 15, .2f), //red orb, blue orb useless
@@ -103,15 +103,14 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(AbsorbPower), 3), 30, .9f),
             //fraud rabbit money steal? might be useless, since other enemies wont run. checked code and se is useless on its own, needs rabbit
             (new BuffInfo(typeof(DeathExplodeNotCount), 5), 15, 0), //spirit explode
-            (new BuffInfo(typeof(DeathExplodeNotCount), 10), 25, 0),
-            (new BuffInfo(typeof(DeathExplodeNotCount), 15), 35, 0),
+            (new BuffInfo(typeof(DeathExplodeNotCount), 10), 30, 0),
+            (new BuffInfo(typeof(DeathExplodeNotCount), 15), 45, 0),
             (new BuffInfo(typeof(Lunatic)), -20, -.2f),
             (new BuffInfo(typeof(WindGirl), 1), 25, .2f), //wind god girl
             (new BuffInfo(typeof(WindGirl), 2), 40, .7f),
             (new BuffInfo(typeof(Appliance)), 15, .5f), //household appliance
             (new BuffInfo(typeof(RockHard), 2), 15, .2f), //rockhard stone
             (new BuffInfo(typeof(RockHard), 4), 20, .5f),
-            (new BuffInfo(typeof(RockHard), 6), 30, .8f),
             (new BuffInfo(typeof(ShenlingGold), 5), -10, 0), //heal and gold
             (new BuffInfo(typeof(ShenlingGold), 10), -20, 0),
             (new BuffInfo(typeof(ShenlingGold), 20), -40, 0),
@@ -120,9 +119,9 @@ namespace EnemyRandomizer
             (new BuffInfo(typeof(ShenlingHp), 10), -60, 0),
             (new BuffInfo(typeof(LouguanJianSe), 1), 20, .6f), //roukanken
             (new BuffInfo(typeof(FastAttack), 5), 20, .2f), //fast attack
-            (new BuffInfo(typeof(FastAttack), 10), 30, .5f),
+            (new BuffInfo(typeof(FastAttack), 10), 30, .7f),
             (new BuffInfo(typeof(PowerByDefense), 1), 20, .2f), //gain fp on defence
-            (new BuffInfo(typeof(PowerByDefense), 2), 30, .6f),
+            (new BuffInfo(typeof(PowerByDefense), 2), 30, .8f),
             (new BuffInfo(typeof(EnemyTuanzi), 2), 10, .1f), //dango healing might be fine honestly
             (new BuffInfo(typeof(EnemyTuanzi), 4), 30, .4f),
             (new BuffInfo(typeof(EnemyTuanzi), 6), 40, .7f),
