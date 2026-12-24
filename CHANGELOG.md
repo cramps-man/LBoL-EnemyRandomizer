@@ -1,3 +1,8 @@
+## 1.5.0
+
+- Added config for Miracle Mode. A mode where enemies have a chance to gain a random buff on combat start. Their weight is adjusted based on the buff.  
+- Fixed bug with Firepower turning into Delayed Firepower during the player's turn.  
+
 ## 1.4.0
 
 - Added config for act multiplier. Increasing this allows more difficult enemies and more enemies to spawn
