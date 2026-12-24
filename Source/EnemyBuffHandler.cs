@@ -24,7 +24,7 @@ namespace EnemyRandomizer
             {
                 if (!args.Unit.Battle.GameRun.HasJadeBox<EnemyRandomizerJadebox>())
                 {
-                    BepinexPlugin.log.LogInfo("Miracle Mode not enabled");
+                    //BepinexPlugin.log.LogInfo("Miracle Mode not enabled");
                     return;
                 }
 
@@ -61,88 +61,98 @@ namespace EnemyRandomizer
         {
             //GENERAL BUFFS
             (new BuffInfo(typeof(Firepower), 2), 5, .1f),
-            (new BuffInfo(typeof(Firepower), 3), 10, .1f),
+            (new BuffInfo(typeof(Firepower), 3), 10, .15f),
+            (new BuffInfo(typeof(Firepower), 5), 15, .3f),
+            (new BuffInfo(typeof(TempFirepower), 4), 10, 0), //divine favor, cant use since it isnt removed for enemies lol
+            (new BuffInfo(typeof(TempFirepower), 7), 25, .1f), //make this temp fp
+            (new BuffInfo(typeof(TempFirepower), 10), 40, .2f),
             //(new BuffInfo(typeof(Spirit), 3), 15, .1f),//spirit is pretty useless id say, applying sp down next turn is more interesting
-            (new BuffInfo(typeof(NextTurnGainBlock), 15), 5, 0),
-            (new BuffInfo(typeof(NextTurnGainBlock), 35), 10, 0),
-            (new BuffInfo(typeof(NextTurnGainShield), 10), 5, 0),
-            (new BuffInfo(typeof(NextTurnGainShield), 25), 10, 0),
+            (new BuffInfo(typeof(NextTurnGainBlock), 10), 5, 0),
+            (new BuffInfo(typeof(NextTurnGainBlock), 30), 10, 0),
+            (new BuffInfo(typeof(NextTurnGainShield), 10), 10, 0),
+            (new BuffInfo(typeof(NextTurnGainShield), 25), 20, 0),
             (new BuffInfo(typeof(Amulet), 1), 5, .1f),
             (new BuffInfo(typeof(Amulet), 2), 10, .2f),
             (new BuffInfo(typeof(TempElectric), 3), 5, 0),
             (new BuffInfo(typeof(TempElectric), 5), 10, 0),
             (new BuffInfo(typeof(Electric), 2), 10, .2f), //static charge
-            (new BuffInfo(typeof(Electric), 3), 10, .4f),
-            (new BuffInfo(typeof(TempFirepower), 4), 5, 0), //divine favor, cant use since it isnt removed for enemies lol
-            (new BuffInfo(typeof(TempFirepower), 7), 10, 0), //make this temp fp
-            (new BuffInfo(typeof(Reflect), 7), 10, 0),
-            (new BuffInfo(typeof(Reflect), 15), 15, 0),
+            (new BuffInfo(typeof(Electric), 3), 20, .4f),
+            (new BuffInfo(typeof(Electric), 5), 30, .7f),
+            (new BuffInfo(typeof(Reflect), 7), 15, 0),
+            (new BuffInfo(typeof(Reflect), 15), 30, 0),
             (new BuffInfo(typeof(Invincible), duration: 1), 10, .2f), //flawless
-            (new BuffInfo(typeof(Invincible), duration: 2), 15, .3f),
+            (new BuffInfo(typeof(Invincible), duration: 2), 15, .3f), //is 2 turns too uninteractive? atleast for single enemy fights
             (new BuffInfo(typeof(EnemyVulnerable), 1), 30, .1f),
             (new BuffInfo(typeof(EnemyVulnerable), 2), 50, .1f),
             (new BuffInfo(typeof(EnemyLockedOn), 2), 20, .1f),
-            (new BuffInfo(typeof(EnemyLockedOn), 4), 40, .1f),
+            (new BuffInfo(typeof(EnemyLockedOn), 4), 50, .1f),
 
             //EXISTING ENEMIES
-            (new BuffInfo(typeof(MaoyuBlock), 10), 10, 0), //fluffy
-            (new BuffInfo(typeof(MaoyuBlock), 15), 15, 0),
-            (new BuffInfo(typeof(Graze), 2), 10, .1f),
-            (new BuffInfo(typeof(Graze), 3), 15, .1f),
+            (new BuffInfo(typeof(MaoyuBlock), 5), 5, 0), //fluffy
+            (new BuffInfo(typeof(MaoyuBlock), 10), 5, 0),
+            (new BuffInfo(typeof(Graze), 1), 10, 0),
+            (new BuffInfo(typeof(Graze), 2), 15, .1f),
+            (new BuffInfo(typeof(Graze), 3), 20, .1f),
             (new BuffInfo(typeof(Vampire)), 20, .5f),
             (new BuffInfo(typeof(DeathPoison), 2), 10, 0),
-            (new BuffInfo(typeof(DeathPoison), 3), 20, 0),
+            (new BuffInfo(typeof(DeathPoison), 3), 25, 0),
             (new BuffInfo(typeof(DeathVulnerable), 1), 15, 0),
             (new BuffInfo(typeof(DeathVulnerable), 2), 25, 0),
             (new BuffInfo(typeof(AbsorbPower), 1), 15, .2f), //red orb, blue orb useless
-            (new BuffInfo(typeof(AbsorbPower), 2), 15, .4f),
+            (new BuffInfo(typeof(AbsorbPower), 2), 20, .6f),
+            (new BuffInfo(typeof(AbsorbPower), 3), 30, .9f),
             //fraud rabbit money steal? might be useless, since other enemies wont run. checked code and se is useless on its own, needs rabbit
-            (new BuffInfo(typeof(DeathExplodeNotCount), 10), 15, 0), //spirit explode
-            (new BuffInfo(typeof(DeathExplodeNotCount), 20), 25, 0),
+            (new BuffInfo(typeof(DeathExplodeNotCount), 5), 15, 0), //spirit explode
+            (new BuffInfo(typeof(DeathExplodeNotCount), 10), 25, 0),
+            (new BuffInfo(typeof(DeathExplodeNotCount), 15), 35, 0),
             (new BuffInfo(typeof(Lunatic)), -20, -.2f),
-            (new BuffInfo(typeof(WindGirl), 1), 15, .2f), //wind god girl
-            (new BuffInfo(typeof(WindGirl), 2), 25, .6f),
-            (new BuffInfo(typeof(Appliance)), 15, .4f), //household appliance
+            (new BuffInfo(typeof(WindGirl), 1), 25, .2f), //wind god girl
+            (new BuffInfo(typeof(WindGirl), 2), 40, .7f),
+            (new BuffInfo(typeof(Appliance)), 15, .5f), //household appliance
             (new BuffInfo(typeof(RockHard), 2), 15, .2f), //rockhard stone
-            (new BuffInfo(typeof(RockHard), 4), 20, .4f),
+            (new BuffInfo(typeof(RockHard), 4), 20, .5f),
+            (new BuffInfo(typeof(RockHard), 6), 30, .8f),
             (new BuffInfo(typeof(ShenlingGold), 5), -10, 0), //heal and gold
             (new BuffInfo(typeof(ShenlingGold), 10), -20, 0),
-            (new BuffInfo(typeof(LouguanJianSe), 1), 20, .5f), //roukanken
+            (new BuffInfo(typeof(ShenlingGold), 20), -40, 0),
+            (new BuffInfo(typeof(ShenlingHp), 3), -20, 0),
+            (new BuffInfo(typeof(ShenlingHp), 6), -40, 0),
+            (new BuffInfo(typeof(ShenlingHp), 10), -60, 0),
+            (new BuffInfo(typeof(LouguanJianSe), 1), 20, .6f), //roukanken
             (new BuffInfo(typeof(FastAttack), 5), 20, .2f), //fast attack
-            (new BuffInfo(typeof(FastAttack), 10), 25, .4f),
+            (new BuffInfo(typeof(FastAttack), 10), 30, .5f),
             (new BuffInfo(typeof(PowerByDefense), 1), 20, .2f), //gain fp on defence
-            (new BuffInfo(typeof(PowerByDefense), 2), 30, .5f),
+            (new BuffInfo(typeof(PowerByDefense), 2), 30, .6f),
             (new BuffInfo(typeof(EnemyTuanzi), 2), 10, .1f), //dango healing might be fine honestly
-            (new BuffInfo(typeof(EnemyTuanzi), 4), 30, .2f),
-            (new BuffInfo(typeof(SuwakoHex), 1), 30, .3f), //frog
+            (new BuffInfo(typeof(EnemyTuanzi), 4), 30, .4f),
+            (new BuffInfo(typeof(EnemyTuanzi), 6), 40, .7f),
+            (new BuffInfo(typeof(SuwakoHex), 1), 30, .4f), //frog
             (new BuffInfo(typeof(FirepowerIsJustice)), 10, .3f), //might makes right
             (new BuffInfo(typeof(PrivateSquare), 3, limit: 5), 10, .3f), //sakuya cardplay thing
             (new BuffInfo(typeof(PrivateSquare), 7, limit: 8), 20, .4f),
-            (new BuffInfo(typeof(PrivateSquare), 25, limit: 20), 20, .5f),
+            (new BuffInfo(typeof(PrivateSquare), 25, limit: 20), 10, .6f),
             (new BuffInfo(typeof(FrostArmor), 5), 10, .1f), //frost armor
-            (new BuffInfo(typeof(FrostArmor), 7), 20, .2f),
+            (new BuffInfo(typeof(FrostArmor), 7), 25, .3f),
             (new BuffInfo(typeof(FlatPeach), 2), 20, .2f), //heal each hit? probs op at higher numbers
-            (new BuffInfo(typeof(FlatPeach), 3), 20, .4f),
+            (new BuffInfo(typeof(FlatPeach), 3), 30, .4f),
             //fate was probs hardcoded? yeah, probs easier to make a custom apply fox thing, but probs too unbalanced anyway, leave it to fox
             (new BuffInfo(typeof(Curiosity), 1), 10, .1f), //fp on ability
-            (new BuffInfo(typeof(Curiosity), 2), 15, .2f),
-            (new BuffInfo(typeof(JunkoPurify), 1), 30, .7f), //junko colorless lol
+            (new BuffInfo(typeof(Curiosity), 2), 15, .3f),
+            (new BuffInfo(typeof(JunkoPurify), 1), 30, .8f), //junko colorless lol
             //i wonder if seija buffs are hardcoded, eh not gonna try, they probs are
             //accuracy module from rabbits, may be hardcoded? yeah only works for rabbits
-            (new BuffInfo(typeof(DroneBlock), 7), 20, .2f), //terminator block
-            (new BuffInfo(typeof(DroneBlock), 15), 40, .5f),
-            (new BuffInfo(typeof(EnemyLarva), 1), 20, .5f), //enemy larva, might be annoying cos guarenteed poison dmg
+            (new BuffInfo(typeof(DroneBlock), 5), 20, .2f), //terminator block
+            (new BuffInfo(typeof(DroneBlock), 10), 40, .5f),
+            (new BuffInfo(typeof(EnemyLarva), 1), 20, .75f), //enemy larva, might be annoying cos guarenteed poison dmg
             (new BuffInfo(typeof(EnemyMaid), 4), 20, .2f), //enemy maid, 6 extra dmg
-            (new BuffInfo(typeof(EnemyMaid), 7), 30, .4f),
+            (new BuffInfo(typeof(EnemyMaid), 7), 35, .4f),
             (new BuffInfo(typeof(LightingModule), 1), 20, .2f), //lighting module, glam starlight to draw
             (new BuffInfo(typeof(PurifyModule), 1), 20, .2f), //purify module, getting hit purify next turn
-            (new BuffInfo(typeof(LimitedDamage), limit: 10), 10, .2f), //seija dmg limit
-            (new BuffInfo(typeof(LimitedDamage), limit: 20), 10, .2f),
+            (new BuffInfo(typeof(LimitedDamage), limit: 20), 10, .2f), //seija dmg limit
             (new BuffInfo(typeof(LimitedDamage), limit: 35), 10, .2f),
             (new BuffInfo(typeof(LimitedDamage), limit: 50), 10, .2f),
             (new BuffInfo(typeof(GuangxueMicai), duration: 1), 10, .1f), //optical camo
             (new BuffInfo(typeof(GuangxueMicai), duration: 2), 20, .3f),
-            (new BuffInfo(typeof(GuangxueMicai), duration: 3), 30, .4f),
             (new BuffInfo(typeof(CloseEyeSe), 1), 10, 0), //closeeyese, hide enemy intentions, should work on enemy instead of player
             (new BuffInfo(typeof(CloseEyeSe), 2), 10, .1f),
             (new BuffInfo(typeof(CloseEyeSe), 3), 10, .2f),

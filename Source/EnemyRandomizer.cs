@@ -2,6 +2,7 @@
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Stations;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
 using LBoL.EntityLib.EnemyUnits.Normal;
@@ -12,6 +13,8 @@ using LBoL.EntityLib.EnemyUnits.Normal.Maoyus;
 using LBoL.EntityLib.EnemyUnits.Normal.Ravens;
 using LBoL.EntityLib.EnemyUnits.Normal.Shenlings;
 using LBoL.EntityLib.EnemyUnits.Normal.Yinyangyus;
+using LBoL.EntityLib.StatusEffects.Basic;
+using LBoL.EntityLib.StatusEffects.Enemy;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -343,9 +346,19 @@ namespace EnemyRandomizer
             }
 
             //BUFF CHECKS
-            //seija dmg check no smaller than 4 times max hp, or bigger than max hp
+            if (candidates.Any(c => c.buffInfo.HasValue && c.buffInfo.Value.SeType == typeof(LimitedDamage) &&
+                                Library.CreateEnemyUnit(c.type).MaxHp > c.buffInfo.Value.Level * 4)) //probs fine to leave off the dmg limit being too high
+            {
+                BepinexPlugin.log.LogInfo("===INVALID: damage limit buff over 4x max hp===");
+                return false;
+            }
+            if (candidates.Any(c => (c.type == typeof(HardworkRabbit) || c.type == typeof(LazyRabbit)) &&
+                                    c.buffInfo.HasValue && (c.buffInfo.Value.SeType == typeof(EnemyTuanzi) || c.buffInfo.Value.SeType == typeof(FlatPeach) || c.buffInfo.Value.SeType == typeof(Vampire))))
+            {
+                BepinexPlugin.log.LogInfo("===INVALID: healing buff on a rabbit===");
+                return false;
+            }
             //revenge buffs needing atleast 2 in battle
-            //dango or peach healing on rabbits
             return true;
         }
     }
